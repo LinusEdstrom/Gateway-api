@@ -1,0 +1,71 @@
+server:
+  port:8080
+
+
+spring:
+  application:
+    name: gateway-api
+
+boot:
+  admin:
+    client:
+      url: http://localhost:9090
+      username: admin
+      password: admin
+      instance:
+        management-base-url: http://localhost:6080
+        metadata:
+          user:
+            name: admin
+            password: admin
+
+cloud:
+  gateway:
+    default-filters:
+      - RemoveRequestHeader=Cookie
+      - PreserveHostHeader
+
+    routes:
+      - id: wigell_travel
+        uri: http://localhost:8581
+        predicates:
+          - Path=/travel/api/v1/**
+        filters:
+          - StripPrefix=1
+
+      - id: wigell_sushi
+        uri: http://localhost:8582
+        predicates:
+          - Path=/sushi/api/v1/**
+        filters:
+          - StripPrefix=1
+
+      - id: wigell_cinema
+        uri: http://localhost:8583
+        predicates:
+          - Path=/cinema/api/v1/**
+        filters:
+          - StripPrefix=1
+
+      - id: wigell_padel
+        uri: http://localhost:8584
+        predicates:
+          - Path=/padel/api/v1/**
+        filters:
+          - StripPrefix=1
+
+      - id: wigell_mc
+        uri: http://localhost:8585
+        predicates:
+          - Path=/mc/api/v1/**
+        filters:
+          - StripPrefix=1
+
+
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: "*"
+    health:
+      show-details: always
